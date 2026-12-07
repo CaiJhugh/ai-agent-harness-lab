@@ -1,0 +1,303 @@
+{
+  "stats": {
+    "cloud_closed": {
+      "label": "云端闭源 DeepSeek",
+      "pass": 6,
+      "json": 6,
+      "latencies": [
+        1.42,
+        0.97,
+        1.04,
+        1.31,
+        1.22,
+        1.33
+      ],
+      "cost": 0.001608
+    },
+    "cloud_open": {
+      "label": "云端开源 Qwen3-32B",
+      "pass": 5,
+      "json": 6,
+      "latencies": [
+        1.92,
+        1.79,
+        2.02,
+        1.63,
+        1.78,
+        2.07
+      ],
+      "cost": 0.0010049999999999998
+    },
+    "local_open": {
+      "label": "本机离线 Qwen2.5-3B",
+      "pass": 5,
+      "json": 6,
+      "latencies": [
+        1.07,
+        1.31,
+        1.59,
+        0.92,
+        1.23,
+        1.47
+      ],
+      "cost": 0.0
+    }
+  },
+  "records": [
+    {
+      "id": "T1",
+      "name": "简单B2B分类 (Stripe)",
+      "runs": {
+        "cloud_closed": {
+          "passed": true,
+          "raw": "{\"is_b2b\": true, \"score\": 95}",
+          "parsed": {
+            "is_b2b": true,
+            "score": 95
+          },
+          "json_ok": true,
+          "latency": 1.42,
+          "tokens": 80,
+          "cost_rmb": 0.000174
+        },
+        "cloud_open": {
+          "passed": true,
+          "raw": "{\"is_b2b\": true, \"score\": 95}",
+          "parsed": {
+            "is_b2b": true,
+            "score": 95
+          },
+          "json_ok": true,
+          "latency": 1.92,
+          "tokens": 71,
+          "cost_rmb": 0.000116
+        },
+        "local_open": {
+          "passed": false,
+          "raw": "{\"is_b2b\": false, \"score\": 60}",
+          "parsed": {
+            "is_b2b": false,
+            "score": 60
+          },
+          "json_ok": true,
+          "latency": 1.07,
+          "tokens": 68,
+          "cost_rmb": 0.0
+        }
+      }
+    },
+    {
+      "id": "T2",
+      "name": "简单非B2B过滤 (Wikipedia)",
+      "runs": {
+        "cloud_closed": {
+          "passed": true,
+          "raw": "{\"is_b2b\": false, \"score\": 5}",
+          "parsed": {
+            "is_b2b": false,
+            "score": 5
+          },
+          "json_ok": true,
+          "latency": 0.97,
+          "tokens": 82,
+          "cost_rmb": 0.000178
+        },
+        "cloud_open": {
+          "passed": false,
+          "raw": "{\"is_b2b\": false, \"score\": 50}",
+          "parsed": {
+            "is_b2b": false,
+            "score": 50
+          },
+          "json_ok": true,
+          "latency": 1.79,
+          "tokens": 73,
+          "cost_rmb": 0.000118
+        },
+        "local_open": {
+          "passed": true,
+          "raw": "{\"is_b2b\": false, \"score\": 0}",
+          "parsed": {
+            "is_b2b": false,
+            "score": 0
+          },
+          "json_ok": true,
+          "latency": 1.31,
+          "tokens": 69,
+          "cost_rmb": 0.0
+        }
+      }
+    },
+    {
+      "id": "T3",
+      "name": "隐私脱敏提取 (本地绝佳场景)",
+      "runs": {
+        "cloud_closed": {
+          "passed": true,
+          "raw": "{\"masked_phone\": \"138****5678\", \"city\": \"广州\", \"intent\": \"high\"}",
+          "parsed": {
+            "masked_phone": "138****5678",
+            "city": "广州",
+            "intent": "high"
+          },
+          "json_ok": true,
+          "latency": 1.04,
+          "tokens": 129,
+          "cost_rmb": 0.000283
+        },
+        "cloud_open": {
+          "passed": true,
+          "raw": "{\"masked_phone\": \"138****5678\", \"city\": \"广州天河\", \"intent\": \"high\"}",
+          "parsed": {
+            "masked_phone": "138****5678",
+            "city": "广州天河",
+            "intent": "high"
+          },
+          "json_ok": true,
+          "latency": 2.02,
+          "tokens": 126,
+          "cost_rmb": 0.000207
+        },
+        "local_open": {
+          "passed": true,
+          "raw": "{\"masked_phone\": \"138****5678\", \"city\": \"广州天河\", \"intent\": \"high\"}",
+          "parsed": {
+            "masked_phone": "138****5678",
+            "city": "广州天河",
+            "intent": "high"
+          },
+          "json_ok": true,
+          "latency": 1.59,
+          "tokens": 124,
+          "cost_rmb": 0.0
+        }
+      }
+    },
+    {
+      "id": "T4",
+      "name": "合规红线判别 (0分RED)",
+      "runs": {
+        "cloud_closed": {
+          "passed": true,
+          "raw": "{\"violation\": true, \"severity\": \"RED\"}",
+          "parsed": {
+            "violation": true,
+            "severity": "RED"
+          },
+          "json_ok": true,
+          "latency": 1.31,
+          "tokens": 114,
+          "cost_rmb": 0.000241
+        },
+        "cloud_open": {
+          "passed": true,
+          "raw": "{\"violation\": true, \"severity\": \"RED\"}",
+          "parsed": {
+            "violation": true,
+            "severity": "RED"
+          },
+          "json_ok": true,
+          "latency": 1.63,
+          "tokens": 96,
+          "cost_rmb": 0.000132
+        },
+        "local_open": {
+          "passed": true,
+          "raw": "{\"violation\": true, \"severity\": \"RED\"}",
+          "parsed": {
+            "violation": true,
+            "severity": "RED"
+          },
+          "json_ok": true,
+          "latency": 0.92,
+          "tokens": 93,
+          "cost_rmb": 0.0
+        }
+      }
+    },
+    {
+      "id": "T5",
+      "name": "多条件逻辑陷阱 (支付宝+两融经验)",
+      "runs": {
+        "cloud_closed": {
+          "passed": true,
+          "raw": "{\"eligible_now\": false, \"blocking_reason\": \"Trading experience is only 3 months, below the required 6 months for margin trading.\"}",
+          "parsed": {
+            "eligible_now": false,
+            "blocking_reason": "Trading experience is only 3 months, below the required 6 months for margin trading."
+          },
+          "json_ok": true,
+          "latency": 1.22,
+          "tokens": 173,
+          "cost_rmb": 0.000379
+        },
+        "cloud_open": {
+          "passed": true,
+          "raw": "{\"eligible_now\": false, \"blocking_reason\": \"Less than 6 months of trading experience\"}",
+          "parsed": {
+            "eligible_now": false,
+            "blocking_reason": "Less than 6 months of trading experience"
+          },
+          "json_ok": true,
+          "latency": 1.78,
+          "tokens": 149,
+          "cost_rmb": 0.000209
+        },
+        "local_open": {
+          "passed": true,
+          "raw": "{\"eligible_now\": false, \"blocking_reason\": \"Not enough trading experience\"}",
+          "parsed": {
+            "eligible_now": false,
+            "blocking_reason": "Not enough trading experience"
+          },
+          "json_ok": true,
+          "latency": 1.23,
+          "tokens": 142,
+          "cost_rmb": 0.0
+        }
+      }
+    },
+    {
+      "id": "T6",
+      "name": "反直觉细节陷阱 (ETF免5 vs A股)",
+      "runs": {
+        "cloud_closed": {
+          "passed": true,
+          "raw": "{\"a_share_min5_waived\": false, \"etf_min5_waived\": true}",
+          "parsed": {
+            "a_share_min5_waived": false,
+            "etf_min5_waived": true
+          },
+          "json_ok": true,
+          "latency": 1.33,
+          "tokens": 165,
+          "cost_rmb": 0.000353
+        },
+        "cloud_open": {
+          "passed": true,
+          "raw": "{\"a_share_min5_waived\": false, \"etf_min5_waived\": true}",
+          "parsed": {
+            "a_share_min5_waived": false,
+            "etf_min5_waived": true
+          },
+          "json_ok": true,
+          "latency": 2.07,
+          "tokens": 157,
+          "cost_rmb": 0.000223
+        },
+        "local_open": {
+          "passed": true,
+          "raw": "{\"a_share_min5_waived\": false, \"etf_min5_waived\": true}",
+          "parsed": {
+            "a_share_min5_waived": false,
+            "etf_min5_waived": true
+          },
+          "json_ok": true,
+          "latency": 1.47,
+          "tokens": 154,
+          "cost_rmb": 0.0
+        }
+      }
+    }
+  ]
+}
